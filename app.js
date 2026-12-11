@@ -10,6 +10,8 @@ const MAX_VIDEO_SECONDS = 90;
 const MAX_VIDEO_FRAMES = 6;
 let toastTimer;
 let activePreviewUrls = [];
+let currentVideoResults = null;
+let currentVideoPreviewUrl = null;
 
 function showToast(message) {
   toast.textContent = message;
@@ -162,6 +164,65 @@ function createResultCard(result, source = {}) {
   return card;
 }
 
+function showVideoFindings(results, previewUrl) {
+  currentVideoResults = results;
+  currentVideoPreviewUrl = previewUrl;
+  setDialogHeading('VIDEO REVIEW', 'Your inspection');
+  const cards = results.map((result) => createResultCard(result, { videoUrl: previewUrl }));
+  const actions = document.createElement('div');
+  actions.className = 'video-review-actions';
+  const nextButton = document.createElement('button');
+  nextButton.type = 'button';
+  nextButton.className = 'next-button';
+  nextButton.textContent = 'Next';
+  nextButton.addEventListener('click', showMockVideo);
+  actions.append(nextButton);
+  resultsBody.replaceChildren(...cards, actions);
+}
+
+function showMockVideo() {
+  setDialogHeading('MOCK VISUALIZATION', 'Hazards in view');
+  const demo = document.createElement('section');
+  demo.className = 'demo-visualization';
+
+  const heading = document.createElement('div');
+  heading.className = 'demo-visualization-heading';
+  const badge = document.createElement('span');
+  badge.className = 'demo-badge';
+  badge.textContent = 'MOCK DEMO · 7 FLAGS';
+  heading.append(badge);
+
+  const note = document.createElement('p');
+  note.className = 'demo-note';
+  note.textContent = 'A visual example with prerecorded hazard boxes. This is not new AI output.';
+
+  const video = document.createElement('video');
+  video.className = 'demo-video';
+  video.controls = true;
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.autoplay = true;
+  video.poster = 'assets/hazardhawk-mock-poster.jpg';
+  video.src = 'assets/hazardhawk-mock-visualization.mp4';
+  video.setAttribute('aria-label', 'Mock HazardHawk video showing prerecorded hazard detection overlays');
+
+  const actions = document.createElement('div');
+  actions.className = 'demo-actions';
+  const backButton = document.createElement('button');
+  backButton.type = 'button';
+  backButton.className = 'back-button';
+  backButton.textContent = 'Back to findings';
+  backButton.addEventListener('click', () => {
+    if (currentVideoResults && currentVideoPreviewUrl) showVideoFindings(currentVideoResults, currentVideoPreviewUrl);
+  });
+  actions.append(backButton);
+
+  demo.append(heading, note, video, actions);
+  resultsBody.replaceChildren(demo);
+  video.play().catch(() => {});
+}
+
 function formatDuration(seconds) {
   const minutes = Math.floor(seconds / 60);
   const remainder = Math.floor(seconds % 60).toString().padStart(2, '0');
@@ -310,8 +371,7 @@ async function analyzeVideo(file, previewUrl) {
     if (!response.ok) throw new Error(data.detail || 'The video review couldn’t be completed. Please try again.');
     progress.complete('Your video review is ready.');
     await new Promise((resolve) => setTimeout(resolve, 300));
-    setDialogHeading('VIDEO REVIEW', 'Your inspection');
-    resultsBody.replaceChildren(...data.results.map((result) => createResultCard(result, { videoUrl: previewUrl })));
+    showVideoFindings(data.results, previewUrl);
     showToast('Video review complete. Check the findings against the clip.');
   } catch (error) {
     progress.stop();
@@ -342,7 +402,11 @@ fileInput.addEventListener('change', (event) => {
   void handleFiles(files);
 });
 document.querySelector('#closeResults').addEventListener('click', () => dialog.close());
-dialog.addEventListener('close', clearPreviewUrls);
+dialog.addEventListener('close', () => {
+  clearPreviewUrls();
+  currentVideoResults = null;
+  currentVideoPreviewUrl = null;
+});
 for (const eventName of ['dragenter', 'dragover']) uploadPanel.addEventListener(eventName, (event) => { event.preventDefault(); uploadPanel.classList.add('dragging'); });
 for (const eventName of ['dragleave', 'drop']) uploadPanel.addEventListener(eventName, (event) => { event.preventDefault(); uploadPanel.classList.remove('dragging'); });
 uploadPanel.addEventListener('drop', (event) => { void handleFiles(event.dataTransfer.files); });
