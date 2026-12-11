@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#08090b" />
+  <title>HazardHawk — Sleep tight. The Hawk has your back.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="HazardHawk"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="mark-shell" d="M20 3.5 34 9v9.1c0 9.2-5.8 15.5-14 18.4C11.8 33.6 6 27.3 6 18.1V9l14-5.5Z"/><path class="mark-cut" d="M11.5 23.8 18 17.3l4.3 4.3 6.4-8"/><circle class="mark-eye" cx="28.7" cy="13.6" r="2.3"/></svg></span><span>hazardhawk<span class="brand-dot">.</span></span></a>
+    </header>
+
+    <section class="hero-stage">
+      <div class="intro">
+        <div class="eyebrow"><span></span> CONSTRUCTION + PROPERTY INSPECTION</div>
+        <h1>Sleep tight.<br><em>The Hawk has your back.</em></h1>
+        <p>From construction sites to real estate walk-throughs, HazardHawk flags visible safety concerns and property defects in photos and video.</p>
+        <div class="hero-proof"><span>CONSTRUCTION SITES</span><i></i><span>REAL ESTATE</span></div>
+      </div>
+
+      <section class="upload-panel" id="uploadPanel" aria-label="Add photos or a video for an inspection">
+        <input id="fileInput" type="file" accept="image/*,video/mp4,video/quicktime,video/webm" multiple hidden>
+        <div class="panel-topline"><span><i></i> CURRENT INSPECTION</span><span>HH—001</span></div>
+        <div class="scan-graphic" aria-hidden="true"><span class="scan-ring ring-a"></span><span class="scan-ring ring-b"></span><span class="scan-cross">+</span><div class="upload-symbol"><svg viewBox="0 0 32 32"><path d="M16 21V5m0 0-6 6m6-6 6 6"/><path d="M7 18v8h18v-8"/></svg></div></div>
+        <h2>Choose a photo or video</h2>
+        <p>Upload construction or property footage to check for potential hazards and defects.</p>
+        <button class="choose-button" id="chooseFiles">Choose media <span>↗</span></button>
+        <div class="upload-hint">PHOTOS 20 MB <span>·</span> VIDEO 100 MB / 90 SEC</div>
+        <div class="panel-corner">01<br><span>INSPECT</span></div>
+      </section>
+    </section>
+
+    <p class="privacy-note"><span>✳</span> AI can miss hazards or defects. Review every finding onsite before taking action.</p>
+    <footer><span>HAZARDHAWK</span><span>Construction + real estate inspection</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="results-dialog" id="resultsDialog"><div class="dialog-head"><div><div class="eyebrow" id="dialogEyebrow">YOUR INSPECTION</div><h2 id="dialogTitle">Photo review</h2></div><button id="closeResults" class="close-dialog" aria-label="Close inspection review">×</button></div><div id="resultsBody" class="results-body"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
